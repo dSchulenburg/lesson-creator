@@ -21,7 +21,6 @@ Vollständiges Unterrichts-Produktionssystem für berufliche Lernsituationen. Vo
 |-----------|-----|--------|
 | **Moodle** | LMS | Pages, Labels, H5P-Activities, Quizze |
 | **lernmodule.dirk-schulenburg.net** | Lernportal | HTML/React SPA, iframe-Einbettung |
-| **cannabis-kultur.online** | WordPress | Blog-Posts, eingebettete Module |
 | **Mastodon** | Social Media | Teaser-Text + Bild/Infografik + Link |
 | **Instagram** | Social Media | Karussell-Posts, Infografik-Slides, Reels |
 
@@ -276,7 +275,7 @@ Interaktive Elemente werden als eigenständige Web-Komponenten erstellt:
 | Lückentext | HTML5 + JS | Input-Felder mit Sofort-Feedback |
 | Zeitstrahl / Sortierung | HTML5 + JS | Drag-Sortierung mit Feedback |
 
-**Deployment:** 3-fach (Moodle als Page/iframe + lernmodule.dirk-schulenburg.net + cannabis-kultur.online)
+**Deployment:** 2-fach (Moodle als Page/iframe + lernmodule.dirk-schulenburg.net)
 
 ### Ausnahme: H5P (nur bei Tracking oder Interactive Video)
 
@@ -683,7 +682,7 @@ phasen:
 1. Fragen/Inhalte definieren — orientiert an IHK-Prüfungsformaten + Bloom-Stufen (aus Didaktik)
 2. **Standard:** HTML5/CSS/JS oder React/Vite Komponenten erstellen
    - Quizze, Flashcards, Drag&Drop, Rechner, Simulationen
-   - Deployment: 3-fach (Moodle + lernmodule + cannabis-kultur)
+   - Deployment: 2-fach (Moodle + lernmodule)
    - **Differenzierung:** Schwierigkeitsauswahl einbauen wo sinnvoll
 3. **Ausnahme H5P:** Nur bei Tracking-Bedarf (Gradebook) oder Interactive Video
    - `h5p-generator` Skill nutzen
