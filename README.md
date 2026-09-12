@@ -1,6 +1,8 @@
 # Lesson Creator
 
-Ein Claude Code Skill zur Erstellung kompletter Unterrichtsmaterialien für berufliche Lernsituationen — mit HTML-Arbeitsblättern, interaktiven H5P-Inhalten, Excel-Vorlagen und Moodle-Integration.
+Ein Claude Code Skill zur Erstellung kompletter Unterrichtsmaterialien für berufliche Lernsituationen: vom einzelnen Arbeitsblatt bis zum fertigen Moodle-Kurs mit interaktiven HTML5/React-Komponenten, Multimedia und Veröffentlichungsweg.
+
+**Stand: Skill-Version 3.0 (März 2026).** Version 1.1 vom 20.03.2026 bleibt in der Git-Historie.
 
 ## Was ist das?
 
@@ -8,12 +10,15 @@ Der Lesson Creator ist ein **Skill für [Claude Code](https://docs.anthropic.com
 
 ### Features
 
-- **HTML-Arbeitsblätter** mit echten Eingabefeldern (`<input>`, `<textarea>`) — digital ausfüllbar und druckbar
-- **Übersichtsseiten** mit Phasen-Navigation und Material-Links
-- **H5P-Integration** für interaktive Quizze, Drag&Drop, Flashcards
+- **Recherche zuerst:** Quellen (IHK, BIBB, KMK, Fachverlage) werden vor jeder Materialerstellung gesichtet und dokumentiert
+- **Didaktische Architektur:** Storytelling-Rahmen mit Modellunternehmen, Differenzierung auf mehreren Niveaus, Bloom-Stufen, Qualitäts-Gate vor der Produktion
+- **HTML-Arbeitsblätter** mit echten Eingabefeldern (`<input>`, `<textarea>`), digital ausfüllbar und druckbar
+- **Interaktive Komponenten** als HTML5/CSS/JS oder React + Vite (Rechner, Drag and Drop, Quizze, Simulationen); zu jedem interaktiven Teil eine druckbare Alternative
+- **H5P nur mit konkretem Grund** (Moodle-Gradebook, Interactive Video, Branching Scenario)
+- **Multimedia** über die Media Factory: SVG-Infografiken, Fotos, Audio-Narration, Social-Assets
 - **Excel-Vorlagen** für Kalkulationen und Berechnungen
-- **Moodle-Upload** direkt per MCP-Server
-- **Print-optimiert** mit Page Breaks und Druckstyles
+- **Redaktion und Qualitätsprüfung** als eigener Schritt mit Publish-Log
+- **Distribution:** Moodle per MCP-Server, Lernmodul-Portal, WordPress, Mastodon und Instagram
 
 ## Installation
 
@@ -70,6 +75,8 @@ Erstelle ein Arbeitsblatt zur Bezugskalkulation mit Eingabefeldern für 3 Angebo
 
 ```
 output/LF02_LS05/
+├── recherche.md                  # Schritt 1: Quellenrecherche
+├── didaktik.md                   # Schritt 2: Didaktische Architektur
 ├── index.html                    # Übersichtsseite mit Links
 ├── 05a_Mail_Einkaufsleiter.html  # Einstiegssituation
 ├── 05b_Dossier_Kalkulation.html  # Infomaterial
@@ -77,11 +84,13 @@ output/LF02_LS05/
 ├── 05d_Angebote.html             # Fallmaterial
 ├── 05e_Angebotsvergleich.html    # Arbeitsblatt
 ├── 05k_Checkliste.html           # Selbstcheck
-├── h5p/                          # Interaktive Inhalte
-│   └── *.h5p
-└── excel/                        # Rechenvorlagen
-    └── *.xlsx
+├── interactive/                  # HTML5/JS-Komponenten, React-App, H5P nur bei Bedarf
+├── media/                        # Infografiken, Bilder, Audio, Social-Assets
+├── excel/                        # Rechenvorlagen
+└── redaktion.md                  # Schritt 9: Qualitätsprüfung + Publish-Log
 ```
+
+Die zehn Schritte des Workflows stehen ausformuliert in `SKILL.md`.
 
 ## Templates
 
@@ -142,7 +151,8 @@ Navigationsseite mit:
 
 | Tool | Verwendung |
 |------|------------|
-| [H5P Generator](https://github.com/dSchulenburg) | Interaktive H5P-Inhalte erstellen |
+| Media Factory (eigener Skill) | Infografiken, Fotos, Audio-Narration, Social-Assets |
+| [H5P Generator](https://github.com/dSchulenburg) | Interaktive H5P-Inhalte, nur bei Tracking-Bedarf |
 | Moodle MCP | Materialien direkt in Moodle-Kurse hochladen |
 | openpyxl | Excel-Vorlagen programmatisch erstellen |
 

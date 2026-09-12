@@ -1,17 +1,50 @@
 ---
 name: lesson-creator
-description: Erstellt komplette Unterrichtsmaterialien für Lernsituationen mit HTML-Arbeitsblättern, H5P-Inhalten, Excel-Vorlagen und Moodle-Integration. Nutze diesen Skill wenn du eine neue Lernsituation aufbauen, Arbeitsblätter mit echten Eingabefeldern erstellen, oder H5P-Quizze generieren möchtest.
+description: Vollständiges Unterrichts-Produktionssystem — vom Arbeitsblatt bis zum fertigen Moodle-Kurs. Recherchiert Quellen, plant Didaktik (Storytelling, Differenzierung, Bloom), produziert HTML5/React-Materialien mit Multimedia (Media Factory), prüft Qualität und publiziert auf Moodle, Lernmodule-Portal, Social Media. H5P nur bei Tracking-Bedarf.
 ---
 
 # Lesson Creator
 
-Erstellt vollständige Unterrichtsmaterialien für berufliche Lernsituationen mit modernem HTML-Design, interaktiven H5P-Elementen und Moodle-Integration.
+Vollständiges Unterrichts-Produktionssystem für berufliche Lernsituationen. Vom einzelnen Arbeitsblatt bis zum kompletten Moodle-Kurs mit Multimedia.
+
+## Scope: Was kann der Lesson Creator?
+
+| Größe | Beispiel | Schritte |
+|-------|----------|----------|
+| **Klein** | Einzelnes Arbeitsblatt | Recherche → Didaktik → Produktion |
+| **Mittel** | Lernsituation (12 UStd) | Alle 10 Schritte |
+| **Groß** | Kompletter Moodle-Kurs / Lernmodul | Alle 10 Schritte + Multi-Plattform-Distribution |
+
+## Zielplattformen
+
+| Plattform | Typ | Format |
+|-----------|-----|--------|
+| **Moodle** | LMS | Pages, Labels, H5P-Activities, Quizze |
+| **lernmodule.dirk-schulenburg.net** | Lernportal | HTML/React SPA, iframe-Einbettung |
+| **cannabis-kultur.online** | WordPress | Blog-Posts, eingebettete Module |
+| **Mastodon** | Social Media | Teaser-Text + Bild/Infografik + Link |
+| **Instagram** | Social Media | Karussell-Posts, Infografik-Slides, Reels |
+
+## Technologie-Entscheidung (VERBINDLICH)
+
+### Standard: HTML5 / CSS / JavaScript / React + Vite
+Alle interaktiven Komponenten (Quizze, Flashcards, Drag&Drop, Simulationen, Rechner) werden als **HTML5/CSS/JS oder React/Vite** erstellt. Das gibt volle Kontrolle über Design, Verhalten und Deployment.
+
+### Ausnahme: H5P — nur bei konkretem Grund
+H5P **nur** verwenden wenn:
+- **Nachverfolgung/Benotung** über Moodle Gradebook nötig ist (xAPI-Reporting)
+- **Spezielle Inhaltstypen** die in HTML5 unverhältnismäßig aufwändig wären:
+  - Interactive Video (Zeitmarken-basierte Fragen im Video)
+  - Branching Scenario (komplexe Entscheidungsbäume mit Tracking)
+- Der User **explizit H5P anfordert**
+
+> **Im Zweifel: HTML5/React.** Immer.
 
 ## Wann nutzen
 
 - Neue Lernsituation aus einem Lernfeld erstellen
 - Arbeitsblätter mit echten Eingabefeldern (Input/Textarea) generieren
-- H5P-Quizze und interaktive Elemente erstellen
+- Interaktive Komponenten als HTML5/CSS/JS oder React/Vite
 - Excel-Vorlagen für Berechnungen
 - Übersichtsseiten mit Navigation
 - Material in Moodle-Kurs hochladen
@@ -20,6 +53,8 @@ Erstellt vollständige Unterrichtsmaterialien für berufliche Lernsituationen mi
 
 ```
 lesson-creator/output/[LF]_[LS]/
+├── recherche.md                  # Schritt 1: Quellenrecherche
+├── didaktik.md                   # Schritt 2: Didaktische Architektur
 ├── index.html                    # Übersichtsseite mit Links
 ├── [Nr]a_[Einstieg].html        # Problemsituation
 ├── [Nr]b_Dossier_[Thema].html   # Infomaterial
@@ -28,12 +63,21 @@ lesson-creator/output/[LF]_[LS]/
 ├── [Nr]e_[Arbeitsblatt].html    # Arbeitsblatt
 ├── ...
 ├── [Nr]k_Checkliste.html        # Selbstcheck
-├── h5p/
-│   ├── *.h5p                    # H5P-Dateien
-│   └── upload_all_h5p.ps1       # Batch-Upload-Script
-└── excel/
-    ├── *.xlsx                   # Excel-Vorlagen
-    └── create_excel_templates.py
+├── interactive/
+│   ├── *.html                   # Standalone HTML5/JS-Komponenten
+│   ├── react-app/               # React/Vite-App (falls nötig)
+│   └── h5p/                     # H5P nur bei Tracking-Bedarf
+│       ├── *.h5p
+│       └── upload_all_h5p.ps1
+├── media/
+│   ├── infographics/            # SVG-Infografiken (Media Factory)
+│   ├── images/                  # Pexels-Fotos, AI-Bilder
+│   ├── audio/                   # Kokoro TTS Narration
+│   └── social/                  # Mastodon/Instagram-Assets
+├── excel/
+│   ├── *.xlsx                   # Excel-Vorlagen
+│   └── create_excel_templates.py
+└── redaktion.md                  # Schritt 9: Qualitätsprüfung + Publish-Log
 ```
 
 ## HTML-Arbeitsblatt-Pattern
@@ -216,70 +260,47 @@ lesson-creator/output/[LF]_[LS]/
 | i | Bewertung | Kriterienkatalog | Bewertungstabelle |
 | k | Checkliste | Selbsteinschätzung | Checkbox-Liste |
 
-## H5P-Integration
+## Interaktive Komponenten
 
-### H5P-Dateien generieren
+### Standard: HTML5 / CSS / JS / React + Vite
 
-Nutze den `h5p-generator` Skill:
+Interaktive Elemente werden als eigenständige Web-Komponenten erstellt:
+
+| Komponenten-Typ | Technologie | Beispiel |
+|-----------------|-------------|----------|
+| Quiz / Multiple Choice | HTML5 + JS | Single-file `quiz.html` mit State-Management |
+| Flashcards | HTML5 + CSS Flip | Animierte Karten mit localStorage-Fortschritt |
+| Drag & Drop | HTML5 Drag API oder React DnD | Zuordnungsaufgaben, Sortierungen |
+| Rechner / Kalkulation | React + Vite | Bezugskalkulation mit Live-Validierung |
+| Simulation | React + Vite | Geschäftsprozess-Simulation |
+| Lückentext | HTML5 + JS | Input-Felder mit Sofort-Feedback |
+| Zeitstrahl / Sortierung | HTML5 + JS | Drag-Sortierung mit Feedback |
+
+**Deployment:** 3-fach (Moodle als Page/iframe + lernmodule.dirk-schulenburg.net + cannabis-kultur.online)
+
+### Ausnahme: H5P (nur bei Tracking oder Interactive Video)
+
+H5P **nur** wenn:
+1. **Moodle Gradebook** die Ergebnisse tracken muss (xAPI-Reporting)
+2. **Interactive Video** mit Zeitmarken-Fragen
+3. **Branching Scenario** mit komplexen Entscheidungsbäumen + Tracking
+4. User **explizit H5P** anfordert
 
 ```python
-from h5p_generator import create_multi_choice, create_drag_drop, THEMES
+# Nur wenn H5P wirklich nötig ist:
+from h5p_generator import create_multi_choice, THEMES
 
-# Quiz
 result = create_multi_choice(
-    "Bezugskalkulation: Wissensfragen",
-    questions=[
-        {
-            "question": "Was ist der Zieleinkaufspreis?",
-            "answers": [
-                {"text": "Listenpreis minus Rabatt", "correct": True},
-                {"text": "Bareinkaufspreis plus Skonto", "correct": False},
-            ]
-        }
-    ],
-    "bezugskalkulation_quiz",
+    "Quiz-Titel",
+    questions=[...],
+    "output_name",
     style=THEMES['education']
 )
 ```
 
-### H5P nach Moodle hochladen
-
-```powershell
-# Einzelne Datei
-$base64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes('quiz.h5p'))
-
-# Via MCP
-moodle_upload_h5p:
-  base64data: $base64
-  filename: "quiz.h5p"
-  title: "Quiz-Titel"
-  courseid: 13
-
-# Dann Aktivität erstellen
-moodle_create_h5p_activity:
-  courseid: 13
-  sectionnum: 7
-  contentid: [CONTENT_ID aus Upload]
-  name: "Quiz-Titel"
+H5P-Upload nach Moodle:
 ```
-
-### Batch-Upload Script
-
-```powershell
-# upload_all_h5p.ps1
-$API_KEY = 'YOUR_KEY'
-$COURSE_ID = 13
-$MCP_URL = 'https://mcp-moodle.dirk-schulenburg.net/mcp/rpc'
-
-$h5pFiles = @(
-    @{ file = 'quiz.h5p'; title = 'Quiz-Titel' },
-    @{ file = 'flashcards.h5p'; title = 'Lernkarten' }
-)
-
-foreach ($h5p in $h5pFiles) {
-    $base64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($h5p.file))
-    # ... API-Aufruf
-}
+moodle_upload_h5p → moodle_create_h5p_activity
 ```
 
 ## Excel-Vorlagen
@@ -363,7 +384,257 @@ Bei allen Moodle MCP Aufrufen:
 
 ## Workflow: Neue Lernsituation
 
-### Schritt 1: Planung
+### Schritt 1: Recherche (PFLICHT — vor jeder Materialerstellung)
+
+Bevor Material erstellt wird, wird das Thema breit recherchiert. Ziel: fachlich fundiert, praxisnah, mit Best Practices.
+
+#### 1a. Suchauftrag klären
+
+```yaml
+recherche:
+  thema: "Angebotsvergleich / Bezugskalkulation"
+  lernfeld: LF02
+  zielgruppe: "Kaufleute Groß-/Außenhandel, 1. Ausbildungsjahr"
+  tiefe: detailliert          # überblick | detailliert
+  quellen_art:                # was wird gesucht?
+    - Fachinhalte & Definitionen
+    - Praxisbeispiele & Fallstudien
+    - Best Practices (didaktisch)
+    - Gelungene Unterrichtsbeispiele
+    - Aktuelle Branchenzahlen/Statistiken
+```
+
+#### 1b. Quellensuche durchführen
+
+**Primärquellen (kaufmännische Ausbildung)**
+
+| Quelle | URL | Was suchen |
+|--------|-----|------------|
+| **IHK** | ihk.de | Prüfungsordnungen, Rahmenpläne, Musteraufgaben |
+| **BIBB** | bibb.de | Ausbildungsordnungen, Forschungsberichte |
+| **KMK** | kmk.org | Rahmenlehrpläne, Handreichungen |
+| **Destatis** | destatis.de | Wirtschaftsdaten, Branchenzahlen |
+| **BMWi** | bmwi.de | Wirtschaftspolitik, Förderprogramme |
+
+**Fachliche Standardwerke**
+
+| Verlag | Reihe | Fokus |
+|--------|-------|-------|
+| Merkur Verlag | Speth/Hug: BWL der Unternehmung | Theorie & Übungen |
+| Westermann | Winklers: Rechnungswesen | Buchführung & Kalkulation |
+| Bildungsverlag EINS | Lernfelder-Bücher | Handlungsorientiert |
+
+**Digitale Materialien & OER (Deutschland)**
+
+| Quelle | URL | Besonders suchen nach |
+|--------|-----|----------------------|
+| Lehrer-Online | lehrer-online.de | Fertige Lernsituationen, Verlaufspläne |
+| ZUM-Wiki | zum.de | Methodensammlungen, Aufgabenformate (OER) |
+| Serlo | serlo.org | Erklärungen, interaktive Übungen |
+| Planet Schule | planet-schule.de | Einstiegsvideos, Fallbeispiele |
+| Wirtschaft und Schule | wirtschaftundschule.de | Branchenbeispiele, Unternehmensdaten |
+| OERinfo (Bildungsserver) | oerinfo.org | OER-Portal speziell für Berufsbildung |
+
+**Europäische Institutionen & Datenbanken**
+
+| Quelle | URL | Was suchen |
+|--------|-----|------------|
+| **Cedefop** | cedefop.europa.eu | EU-Berufsbildungsforschung, VET-Bib Datenbank, Skill-Forecasts |
+| **EPALE** | epale.ec.europa.eu | EU-Plattform für Erwachsenenbildung, Best Practices, Partnerfindung |
+| **Eurostat** | ec.europa.eu/eurostat | Bildungsstatistiken, VET-Vergleiche EU-weit, Branchendaten |
+| **EUR-Lex** | eur-lex.europa.eu | EU-Gesetzgebung zu Bildung, Berufsanerkennung, VET-Richtlinien |
+| **Europass / EQF** | europass.europa.eu | Qualifikationsrahmen, Lernergebnis-Deskriptoren (8 Niveaus) |
+| **ESCO** | esco.ec.europa.eu | EU-Taxonomie für Skills, Kompetenzen, Berufe — ideal für Lernziel-Formulierung |
+
+**Europäische OER-Plattformen (nach Region)**
+
+| Quelle | Land | URL | Besonderheit |
+|--------|------|-----|--------------|
+| **Europeana** | EU | europeana.eu | Kulturerbe, Primärquellen, Bilddatenbank (CC-lizenziert) |
+| **Teaching with Europeana** | EU | teachwitheuropeana.eun.org | Fertige Learning Scenarios von EU-Lehrern |
+| **Scientix** | EU | scientix.eu | STEM-Education, Projektdatenbank, EU-weite Lehrergemeinschaft |
+| **European Schoolnet Academy** | EU | europeanschoolnetacademy.eu | Kostenlose MOOCs für Lehrkräfte (Didaktik, Digital) |
+| **iMooX** | AT | imoox.at | Österreichische MOOC-Plattform, alle Inhalte OER (CC-Lizenz) |
+| **SFUVET** | CH | sfuvet.swiss | Schweizer Bundesinstitut für Berufsbildung, Forschung + OER |
+| **KlasCement** | BE | klascement.net | 69.000+ OER von belgischen Lehrern, Community-Bewertung |
+| **Wikiwijs** | NL | wikiwijs.nl | Niederländische OER — suchen, erstellen, teilen |
+| **Procomún** | ES | procomun.educalab.es | Spanisches Bildungsministerium, strukturierte OER-Sammlung |
+| **TRIO** | IT | progettotrio.it | ~1.800 Kurse Toskana, Berufsbildung & Weiterbildung |
+
+**Nordisch / Skandinavisch**
+
+| Quelle | URL | Was suchen |
+|--------|-----|------------|
+| **Nordic VET Journal (NJVET)** | njvet.ep.liu.se | Peer-reviewed Forschung zu Berufsbildung in Skandinavien |
+| **NVL (Nordic Network)** | nll.org | Erwachsenenbildung Norden, Digital Toolkit, Methodensammlungen |
+| **Nordplus Adult** | nordplusonline.org | Nordische Kooperationsprojekte, Praxisbeispiele |
+| **Norden.org** | norden.org | Nordische VET-Vergleichsstudien, Policy-Dokumente |
+
+**EU-Qualitätsrahmen (für Lernziel-Formulierung & Curriculum-Design)**
+
+| Framework | Nutzen für Unterricht |
+|-----------|----------------------|
+| **EQF** (8 Niveaus) | Lernziele nach EU-Standard formulieren (Wissen/Fertigkeiten/Verantwortung) |
+| **EQAVET** | Qualitätssicherung in der Berufsbildung — Checklisten, Indikatoren |
+| **Europass** | Kompetenzprofile, Zeugniserläuterungen — zeigt was SuS können sollen |
+| **ESCO** | 13.890 Skills + 3.008 Berufe — konkrete Kompetenz-Beschreibungen für Lernziele |
+
+**Best Practices & gelungene Beispiele gezielt suchen**
+
+Nutze WebSearch für:
+- `"{Thema}" Lernsituation Arbeitsblatt filetype:pdf` — fertige Materialien anderer Schulen
+- `"{Thema}" best practice Unterricht Berufsschule` — didaktische Konzepte
+- `"{Thema}" Handlungssituation Modellunternehmen` — praxisnahe Szenarien
+- `"{Thema}" IHK Prüfung Beispielaufgabe` — Prüfungsrelevanz sicherstellen
+- `"{Thema}" interaktiv digital Unterricht` — innovative Ansätze
+- `"{Thema}" vocational education best practice Europe` — europäische Perspektive
+- `site:cedefop.europa.eu "{Thema}"` — Cedefop-Forschung zum Thema
+- `site:epale.ec.europa.eu "{Thema}"` — EU-Praxisbeispiele Erwachsenenbildung
+
+#### 1c. Quellen bewerten (CRAAP-Kriterien)
+
+Jede Quelle bewerten:
+- **C**urrency — Wie aktuell? (Gesetze: max. 1 Jahr, Didaktik: max. 3 Jahre)
+- **R**elevance — Passt zum Lernziel & Zielgruppe?
+- **A**uthority — Cedefop/EU/IHK/BIBB/KMK > SFUVET/Eurostat > Verlag > OER-Plattform > Blog > Forum
+- **A**ccuracy — Fachlich korrekt? Belegt?
+- **P**urpose — Bildungszweck oder Werbung?
+
+#### 1d. Recherche-Ergebnis dokumentieren
+
+Speichere als `recherche.md` im Output-Ordner:
+
+```markdown
+## Recherche: {THEMA}
+**Datum:** {DATUM} | **Lernfeld:** {LF} | **Lernsituation:** {LS}
+
+### Kernerkenntnisse
+1. [Wichtigste fachliche Erkenntnis]
+2. [Praxisrelevanz / aktuelle Entwicklungen]
+3. [Didaktische Empfehlung]
+
+### Best Practices & gelungene Beispiele
+| Nr. | Quelle | Was ist gelungen | Übernehmen für |
+|-----|--------|------------------|----------------|
+| 1 | [Schule/Verlag/Plattform] | [konkretes Element] | [Einstieg/Übung/...] |
+
+### Quellenverzeichnis
+| Nr. | Quelle | Typ | CRAAP | Eignung |
+|-----|--------|-----|-------|---------|
+| 1 | {Titel} ({URL}) | Fachtext | ★★★★☆ | Theorie-Input fürs Dossier |
+| 2 | {Titel} ({URL}) | Statistik | ★★★★★ | Echtdaten fürs Arbeitsblatt |
+| 3 | {Titel} ({URL}) | Praxisbeispiel | ★★★☆☆ | Handlungssituation |
+
+### Material-Empfehlung (aus Recherche abgeleitet)
+- **Handlungssituation:** {Vorschlag basierend auf Best-Practice-Fund}
+- **Dossier-Inhalte:** {Welche Fachinhalte aus welchen Quellen}
+- **Übungsaufgaben:** {Realistische Zahlen/Szenarien aus Recherche}
+- **H5P:** {passender Content-Type + Inhaltsvorschlag}
+```
+
+> **WICHTIG:** Die Recherche-Ergebnisse fließen direkt in die Materialerstellung ein:
+> - Echtdaten aus Destatis/Branchenberichten → realistische Aufgabenzahlen
+> - Best-Practice-Beispiele → Didaktik-Entscheidungen
+> - IHK-Prüfungsformate → Aufgabentypen orientieren sich daran
+> - Gelungene Beispiele anderer Schulen → Inspiration für Handlungssituation
+
+---
+
+### Schritt 2: Didaktische Architektur (PFLICHT — vor jeder Produktion)
+
+Die didaktische Architektur ist das **Herzstück** — sie entscheidet über Qualität, Kohärenz und Wirksamkeit des Materials. Speichere als `didaktik.md` im Output-Ordner.
+
+#### 2a. Storytelling & roter Faden
+
+Jede Lernsituation braucht eine **zusammenhängende Geschichte**:
+
+```markdown
+## Narrativer Rahmen
+- **Protagonist:** [Azubi-Name] bei [Modellunternehmen]
+- **Ausgangsproblem:** [Konkreter Auftrag/Konflikt/Herausforderung]
+- **Spannungsbogen:** Problem → Recherche → Lösungsansätze → Entscheidung → Reflexion
+- **Handlungsprodukt:** [Was erstellen die SuS am Ende? Brief, Kalkulation, Präsentation...]
+```
+
+Prüfkriterien:
+- Ist die Geschichte **glaubwürdig** für die Zielgruppe?
+- Zieht sich der rote Faden durch **alle** Materialien (a–k)?
+- Hat jedes Material einen **klaren Bezug** zur Handlungssituation?
+- Gibt es einen **Spannungsbogen** (nicht nur lineare Abarbeitung)?
+
+#### 2b. Differenzierung
+
+Drei Niveaustufen für heterogene Lerngruppen:
+
+| Niveau | Symbol | Beschreibung | Umsetzung |
+|--------|--------|-------------|-----------|
+| **Basis** | ⭐ | Grundanforderungen, geführt | Lückentext, vorgegebene Struktur, Hilfestellungen |
+| **Standard** | ⭐⭐ | Lehrplangemäß, selbständig | Offene Aufgaben, eigenständige Recherche |
+| **Experte** | ⭐⭐⭐ | Transfer, Vertiefung, kritisch | Komplexe Szenarien, eigene Lösungswege, Bewertung |
+
+Differenzierung einbauen durch:
+- **Gestufte Hilfen** (Tipp-Boxen die optional aufklappbar sind)
+- **Wahlaufgaben** (Pflicht + Wahl-Aufgaben, verschiedene Schwierigkeitsgrade)
+- **Offene vs. geschlossene Formate** (Multiple Choice für Basis, Essay für Experte)
+- **Sprachsensibilität** (einfache Sprache / Fachsprache, ggf. Glossar)
+
+#### 2c. Lernziele nach Bloom (revidiert)
+
+Jedes Material einem Bloom-Niveau zuordnen:
+
+| Bloom-Stufe | Operatoren | Material-Typ |
+|-------------|-----------|--------------|
+| 1. Erinnern | nennen, aufzählen, beschreiben | Dossier, Lückentext |
+| 2. Verstehen | erklären, zusammenfassen, einordnen | Info-Material, Quiz |
+| 3. Anwenden | berechnen, durchführen, erstellen | Arbeitsblatt, Excel |
+| 4. Analysieren | vergleichen, unterscheiden, untersuchen | Fallstudie, Angebotsvergleich |
+| 5. Bewerten | beurteilen, begründen, empfehlen | Nutzwertanalyse, Stellungnahme |
+| 6. Erschaffen | entwerfen, entwickeln, gestalten | Handlungsprodukt, Präsentation |
+
+> **Ziel:** Material soll NICHT nur Stufe 1–2 bedienen. Mindestens 50% der Aufgaben auf Stufe 3+.
+
+#### 2d. Methodische Entscheidungen
+
+| Entscheidung | Optionen | Kriterien |
+|-------------|----------|-----------|
+| **Sozialform** | EA / PA / GA / Plenum | Komplexität, Differenzierung, Zeitbudget |
+| **Medien** | Print / Digital / Hybrid | Raumausstattung, Zielgruppe, Interaktivität |
+| **Aktivierung** | Problem-Based / Projekt / Szenario | Handlungsorientierung, Prüfungsrelevanz |
+| **Sicherung** | Selbstcheck / Peer-Review / Plenum | Lernziel-Stufe, Zeitbudget |
+
+#### 2e. Qualitäts-Gate: Sinnvoll vs. Unsinnig
+
+Bevor Material produziert wird, **jedes geplante Element prüfen**:
+
+| Prüfung | Frage | Bei NEIN → |
+|---------|-------|-----------|
+| **Relevanz** | Trägt das zur Erreichung eines Lernziels bei? | Streichen |
+| **Redundanz** | Gibt es das schon in einem anderen Material? | Zusammenführen |
+| **Angemessenheit** | Passt die Komplexität zur Zielgruppe? | Anpassen |
+| **Prüfungsrelevanz** | Bereitet das auf IHK-Formate vor? | Umgestalten |
+| **Aktivierung** | Machen die SuS etwas, oder konsumieren sie nur? | Interaktiver machen |
+| **Multimedia-Mehrwert** | Bringt ein Bild/Audio/Video hier echten Mehrwert? | Nur Text |
+
+> **Prinzip:** Lieber 5 exzellente Materialien als 10 mittelmäßige.
+
+#### 2f. Multimedia-Planung
+
+Für jede Phase festlegen, welche Medien **echten Mehrwert** bringen:
+
+```markdown
+## Multimedia-Plan
+| Phase | Medium | Typ | Zweck | Tool |
+|-------|--------|-----|-------|------|
+| Einstieg | Foto | Pexels | Authentische Bürosituation | media-factory |
+| Dossier | Infografik | SVG | Prozessvisualisierung Bezugskalkulation | media-factory |
+| Übung | - | - | Kein Multimedia-Mehrwert, reine Rechenaufgaben | - |
+| Ergebnis | Audio | Kokoro TTS | Narration der Musterlösung (Barrierefreiheit) | media-factory |
+| Social | Karussell | 5 Slides | Instagram: "5 Schritte zur Bezugskalkulation" | media-factory |
+```
+
+---
+
+### Schritt 3: Planung
 
 ```yaml
 lernsituation:
@@ -372,45 +643,177 @@ lernsituation:
   titel: "Angebote vergleichen"
   zeitrichtwert: 12 UStd
   modellunternehmen: "Jungkuhn GmbH"
+  recherche: recherche.md
+  didaktik: didaktik.md          # Verweis auf Didaktische Architektur
 
 phasen:
   - name: "Einstieg"
     material: [05a_Mail]
+    bloom: [1, 2]
+    differenzierung: nein        # Einstieg ist für alle gleich
+    multimedia: [foto_buero.jpg]
+    quellen: [recherche.md#best-practices]
   - name: "Erarbeitung"
     material: [05b_Dossier, 05c_UEB]
+    bloom: [2, 3, 4]
+    differenzierung: ja          # Basis/Standard/Experte-Aufgaben
+    multimedia: [infografik_bezugskalkulation.svg]
+    quellen: [recherche.md#quellenverzeichnis]
+  - name: "Sicherung"
+    material: [05k_Checkliste]
+    bloom: [5]
+    differenzierung: ja
+    multimedia: [audio_musterloesung.mp3]
   ...
 ```
 
-### Schritt 2: HTML-Materialien erstellen
+### Schritt 4: HTML-Materialien erstellen
+
+> **Recherche + Didaktik nutzen!** Echtdaten aus `recherche.md`, Storytelling + Differenzierung aus `didaktik.md`.
 
 1. Ordner anlegen: `output/LF02_LS05/`
 2. HTML-Dateien mit Eingabefeldern
 3. Print-Styles mit Page Breaks
-4. Einheitliches Corporate Design
+4. BS:WI Corporate Design
+5. **Differenzierung einbauen** (⭐/⭐⭐/⭐⭐⭐ Markierungen, Tipp-Boxen)
+6. **Storytelling durchhalten** (roter Faden in jedem Material)
 
-### Schritt 3: H5P generieren
+### Schritt 5: Interaktive Komponenten erstellen
 
-1. Fragen/Inhalte definieren
-2. `h5p-generator` Skill nutzen
-3. Dateien in `h5p/` Ordner
+1. Fragen/Inhalte definieren — orientiert an IHK-Prüfungsformaten + Bloom-Stufen (aus Didaktik)
+2. **Standard:** HTML5/CSS/JS oder React/Vite Komponenten erstellen
+   - Quizze, Flashcards, Drag&Drop, Rechner, Simulationen
+   - Deployment: 3-fach (Moodle + lernmodule + cannabis-kultur)
+   - **Differenzierung:** Schwierigkeitsauswahl einbauen wo sinnvoll
+3. **Ausnahme H5P:** Nur bei Tracking-Bedarf (Gradebook) oder Interactive Video
+   - `h5p-generator` Skill nutzen
+   - Dateien in `interactive/h5p/` Ordner
 
-### Schritt 4: Excel-Vorlagen
+### Schritt 6: Multimedia-Produktion (Media Factory)
+
+Nutze den `media-factory` Skill für alle Medien gemäß Multimedia-Plan aus Schritt 2f:
+
+| Medium | Tool / Methode | Output |
+|--------|---------------|--------|
+| **Infografiken** | SVG via media-factory | `media/infographics/*.svg` |
+| **Fotos** | Pexels-Suche via media-factory | `media/images/*.jpg` |
+| **AI-Bilder** | AI-Generierung via media-factory | `media/images/*.png` |
+| **Audio-Narration** | Kokoro TTS via media-factory | `media/audio/*.mp3` |
+| **Diagramme** | Mermaid via media-factory | `media/infographics/*.svg` |
+| **Social-Assets** | Karussell-Slides, Teaser-Bilder | `media/social/*.png` |
+
+> **Grundsatz:** Multimedia nur wo Mehrwert (Schritt 2e). Kein Bild um des Bildes willen.
+
+### Schritt 7: Excel-Vorlagen
 
 1. Python-Script für Vorlagen
-2. Formeln und Formatierung
+2. Formeln und Formatierung — realistische Zahlen aus Recherche
 3. In `excel/` Ordner
 
-### Schritt 5: Index-Seite
+### Schritt 8: Index-Seite
 
 1. `index.html` mit allen Links
-2. Phasen-Struktur
-3. H5P-Verweise
+2. Phasen-Struktur mit Bloom-Icons und Differenzierungs-Badges
+3. Multimedia-Verweise (Infografiken, Audio)
 
-### Schritt 6: Moodle-Upload
+### Schritt 9: Redaktion & Qualitätsprüfung
 
-1. H5P-Dateien hochladen
-2. Activities erstellen
-3. Pages/Labels anlegen
+Bevor publiziert wird, durchläuft alles eine **Redaktionsprüfung**. Speichere als `redaktion.md`:
+
+#### 9a. Inhaltliche Prüfung
+
+| Kriterium | Prüfung | Status |
+|-----------|---------|--------|
+| **Fachliche Korrektheit** | Stimmen alle Zahlen, Formeln, Definitionen? | ☐ |
+| **Storytelling-Kohärenz** | Zieht sich der rote Faden durch alle Materialien? | ☐ |
+| **Differenzierung** | Sind alle 3 Niveaus angemessen bedient? | ☐ |
+| **Bloom-Abdeckung** | Mind. 50% der Aufgaben auf Stufe 3+? | ☐ |
+| **Prüfungsrelevanz** | Orientieren sich Aufgaben an IHK-Formaten? | ☐ |
+| **Umlaute** | HTML-Entities in Moodle-Inhalten? | ☐ |
+
+#### 9b. Technische Prüfung
+
+| Kriterium | Prüfung | Status |
+|-----------|---------|--------|
+| **Print-Layout** | Seitenumbrüche korrekt? Druckvorschau OK? | ☐ |
+| **Responsive** | Mobile-fähig (falls digital genutzt)? | ☐ |
+| **Eingabefelder** | Alle Inputs funktionieren + haben Placeholder? | ☐ |
+| **Links** | Alle Verweise in index.html funktionieren? | ☐ |
+| **Multimedia** | Bilder laden, Audio spielt, SVGs rendern? | ☐ |
+
+#### 9c. Barrierefreiheit
+
+| Kriterium | Prüfung | Status |
+|-----------|---------|--------|
+| **Alt-Texte** | Alle Bilder mit beschreibendem Alt-Text? | ☐ |
+| **Kontrast** | Text/Hintergrund-Kontrast ausreichend? | ☐ |
+| **Audio-Alternative** | Narration hat Text-Transkript? | ☐ |
+| **Strukturierung** | Korrekte Heading-Hierarchie (h1→h2→h3)? | ☐ |
+
+### Schritt 10: Distribution & Publishing
+
+Multi-Plattform-Veröffentlichung:
+
+#### 10a. Moodle (Primär)
+
+```
+1. moodle_create_section (optional)
+2. moodle_create_label (Phasen-Überschriften)
+3. moodle_create_page (HTML-Inhalte)
+4. moodle_upload_h5p + moodle_create_h5p_activity (falls H5P)
+⚠️ Umlaute als HTML-Entities!
+```
+
+#### 10b. Lernmodule-Portal
+
+```
+SCP → /home/dirk/docker/lernmodule/html/[modul-name]/
+  └── HTML/React-App als eigenständiges Modul
+```
+
+#### 10c. WordPress / Blog (optional)
+
+```
+media-factory → Titelbild erstellen
+blog-article-workflow → Begleitenden Blog-Post publizieren
+  └── Zusammenfassung der Lernsituation + Link zum Modul
+```
+
+#### 10d. Social Media (optional)
+
+**Mastodon:**
+```markdown
+Neues Lernmodul: [Titel] 📚
+
+[2-3 Sätze was SuS lernen]
+
+→ [Link zum Modul auf lernmodule.dirk-schulenburg.net]
+
+#Berufsbildung #OER #Unterricht #[Thema]
+```
+
+**Instagram:**
+```
+media-factory → Karussell-Post (5-8 Slides):
+  Slide 1: Titel + Hook ("Wusstest du, dass...?")
+  Slide 2-6: Key Facts als Infografik-Slides
+  Slide 7: Call-to-Action ("Vollständiges Modul auf...")
+  Slide 8: QR-Code zum Modul
+```
+
+#### 10e. Publish-Log
+
+Dokumentiere in `redaktion.md` was wo veröffentlicht wurde:
+
+```markdown
+## Publish-Log
+| Datum | Plattform | URL / ID | Status |
+|-------|-----------|----------|--------|
+| 2026-03-23 | Moodle Kurs 13 | Section 7 | ✅ |
+| 2026-03-23 | lernmodule | /bezugskalkulation/ | ✅ |
+| 2026-03-23 | Mastodon | [Post-URL] | ✅ |
+| 2026-03-23 | Instagram | [Post-URL] | ✅ |
+```
 
 ## Beispiel-Projekte
 
@@ -420,11 +823,15 @@ phasen:
 
 ## Abhängigkeiten
 
-| Skill/Tool | Verwendung |
-|------------|------------|
-| `h5p-generator` | H5P-Dateien erstellen |
-| `moodle-mcp` | Upload nach Moodle |
-| `openpyxl` | Excel-Vorlagen |
+| Skill/Tool | Verwendung | Priorität |
+|------------|------------|-----------|
+| `WebSearch` | Schritt 1: Quellenrecherche, Best Practices | PFLICHT |
+| `media-factory` | Schritt 6: Infografiken, Fotos, Audio, Social-Assets | PFLICHT |
+| `React + Vite` | Schritt 5: Interaktive Komponenten | Standard |
+| `moodle-mcp` | Schritt 10a: Upload nach Moodle | Standard |
+| `blog-article-workflow` | Schritt 10c: WordPress-Blog-Post | Bei Bedarf |
+| `openpyxl` | Schritt 7: Excel-Vorlagen | Bei Bedarf |
+| `h5p-generator` | Schritt 5: NUR bei Tracking oder Interactive Video | Ausnahme |
 
 ## Referenzen
 
@@ -434,7 +841,9 @@ phasen:
 
 ---
 
-*Skill Version: 1.1*
-*Erstellt: 2026-02-02, aktualisiert: 2026-03-12*
+*Skill Version: 3.0*
+*Erstellt: 2026-02-02, aktualisiert: 2026-03-23*
 *Basiert auf: LF02 LS05 Angebotsvergleich*
-*Font/Radius an BS:WI Corporate Design angepasst (Arial, 4px)*
+*v1.1: BS:WI Corporate Design (Arial, 4px)*
+*v2.0: Recherche-Phase + europäische Quellen + HTML5-first*
+*v3.0: Didaktische Architektur (Storytelling, Differenzierung, Bloom, Qualitäts-Gate) + Media Factory als Pflicht + Redaktion & Multi-Plattform-Distribution (Moodle, Lernmodule, Mastodon, Instagram)*
