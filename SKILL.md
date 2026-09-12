@@ -405,6 +405,15 @@ recherche:
 
 #### 1b. Quellensuche durchführen
 
+**Quellenregel (VERBINDLICH, gilt für alle Tabellen darunter)**
+
+Das Ergebnis dieses Skills wird als OER unter CC BY 4.0 veröffentlicht. Deshalb:
+
+1. Quellen dienen der **Orientierung** an Systematik, Begriffen, Prüfungsformaten und Zahlenrahmen. Es wird **kein Text, keine Aufgabe, keine Beispielrechnung und keine Zahlenreihe übernommen oder nachgebaut**, auch nicht umformuliert.
+2. Wörtliche Zitate nur aus Quellen mit CC-Lizenz oder gemeinfrei, immer mit Quellenangabe und Lizenz (TASL: Titel, Autor, Quelle, Lizenz).
+3. Quellen, die die KI **nicht selbst lesen kann** (gedruckte Lehrbücher, Bezahlinhalte), werden **nicht aus dem Gedächtnis wiedergegeben**. Aus ihnen wird höchstens die Gliederung oder Begriffsliste als Vollständigkeitsprüfung genutzt. Kein Beleg auf eine Seite oder Aufgabe, die nicht tatsächlich eingesehen wurde.
+4. Jede genutzte Quelle landet mit Lizenzangabe im Quellenverzeichnis von `recherche.md`. Steht keine Lizenz dabei, gilt: nur Orientierung, keine Übernahme.
+
 **Primärquellen (kaufmännische Ausbildung)**
 
 | Quelle | URL | Was suchen |
@@ -415,7 +424,9 @@ recherche:
 | **Destatis** | destatis.de | Wirtschaftsdaten, Branchenzahlen |
 | **BMWi** | bmwi.de | Wirtschaftspolitik, Förderprogramme |
 
-**Fachliche Standardwerke**
+**Fachliche Standardwerke (nur Systematik-Abgleich, keine Inhaltsquelle)**
+
+Diese Werke sind urheberrechtlich geschützt und für die KI nicht einsehbar. Sie werden ausschließlich genutzt, um die eigene Begriffssystematik und Themenabfolge gegen ein Inhaltsverzeichnis zu prüfen. Keine Aufgaben, Beispiele oder Formulierungen daraus, auch nicht sinngemäß.
 
 | Verlag | Reihe | Fokus |
 |--------|-------|-------|
@@ -423,16 +434,18 @@ recherche:
 | Westermann | Winklers: Rechnungswesen | Buchführung & Kalkulation |
 | Bildungsverlag EINS | Lernfelder-Bücher | Handlungsorientiert |
 
-**Digitale Materialien & OER (Deutschland)**
+**Digitale Materialien (Deutschland), nach Nachnutzbarkeit**
 
-| Quelle | URL | Besonders suchen nach |
-|--------|-----|----------------------|
-| Lehrer-Online | lehrer-online.de | Fertige Lernsituationen, Verlaufspläne |
-| ZUM-Wiki | zum.de | Methodensammlungen, Aufgabenformate (OER) |
-| Serlo | serlo.org | Erklärungen, interaktive Übungen |
-| Planet Schule | planet-schule.de | Einstiegsvideos, Fallbeispiele |
-| Wirtschaft und Schule | wirtschaftundschule.de | Branchenbeispiele, Unternehmensdaten |
-| OERinfo (Bildungsserver) | oerinfo.org | OER-Portal speziell für Berufsbildung |
+Nur was in der Spalte „Lizenz“ eine CC-Lizenz trägt, darf zitiert oder übernommen werden. Alles andere ist Orientierung. Lizenz vor jeder Übernahme auf der Seite selbst prüfen, sie kann sich ändern.
+
+| Quelle | URL | Besonders suchen nach | Lizenz |
+|--------|-----|----------------------|--------|
+| ZUM-Wiki / ZUM-Unterrichten | zum.de | Methodensammlungen, Aufgabenformate | CC BY-SA (je Seite prüfen) |
+| Serlo | serlo.org | Erklärungen, interaktive Übungen | CC BY-SA 4.0 |
+| OERinfo (Bildungsserver) | oerinfo.org | OER-Portal speziell für Berufsbildung | Portal, Lizenz je Material |
+| Lehrer-Online | lehrer-online.de | Fertige Lernsituationen, Verlaufspläne | eigene Nutzungsbedingungen, nur Orientierung |
+| Planet Schule | planet-schule.de | Einstiegsvideos, Fallbeispiele | eigene Nutzungsbedingungen, nur Orientierung, Videos verlinken statt einbetten |
+| Wirtschaft und Schule | wirtschaftundschule.de | Branchenbeispiele, Unternehmensdaten | eigene Nutzungsbedingungen, nur Orientierung |
 
 **Europäische Institutionen & Datenbanken**
 
@@ -729,6 +742,7 @@ Bevor publiziert wird, durchläuft alles eine **Redaktionsprüfung**. Speichere 
 | **Bloom-Abdeckung** | Mind. 50% der Aufgaben auf Stufe 3+? | ☐ |
 | **Prüfungsrelevanz** | Orientieren sich Aufgaben an IHK-Formaten? | ☐ |
 | **Umlaute** | HTML-Entities in Moodle-Inhalten? | ☐ |
+| **Herkunftsprobe** | Kommt eine Aufgabe, ein Beispiel oder eine Zahlenreihe bekannt vor (Lehrbuch, Prüfungssatz, Portal)? Wenn ja: neu entwerfen. Jedes Zitat hat Quelle und CC-Lizenz? | ☐ |
 
 #### 9b. Technische Prüfung
 
